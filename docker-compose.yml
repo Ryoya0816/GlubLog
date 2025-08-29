@@ -66,7 +66,7 @@ services:
       - ./db:/var/lib/mysql
     restart: always
     ports:
-      - "3306:3306"
+      - "3307:3306"
 
   # =======================
   # phpMyAdmin

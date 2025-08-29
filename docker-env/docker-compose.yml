@@ -1,5 +1,5 @@
 # docker-composeのバージョン指定
-version: '3.8'
+# version: '3.8'
 
 # コンテナ群の記述
 services:
@@ -12,8 +12,7 @@ services:
     # 同期ファイルの指定
     volumes:
       - ./docker/nginx:/etc/nginx/conf.d
-      - ./app:/var/www/html
-      - ./public:/var/www/html/public
+      - ../app:/var/www/html 
     # 使用ポートの指定
     ports:
       - "80:80"
@@ -35,7 +34,7 @@ services:
       # 使用するDockerfile名の指定
       dockerfile: docker/php/Dockerfile
     volumes:
-    - ./app:/var/www/html
+    - ../app:/var/www/html
     - ./docker/php/check_startup.sh:/tmp/check_startup.sh
     # サーバーに対してオープンするポートを指定
     expose:
@@ -75,5 +74,5 @@ services:
       - db
     ports:
       - 4040:80
-    volumes:
-      - ./public:/var/www/html/public
+    # volumes:
+    #   - ./public:/var/www/html/public
